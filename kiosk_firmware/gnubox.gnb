@@ -2,7 +2,7 @@
   "gnubox_version": [
     1,
     8,
-    4
+    5
   ],
   "distro": "debian",
   "user_packages": [
@@ -74,7 +74,7 @@
   "minsize_data_partition": "1024MB",
   "size_boot_partition": "512MB",
   "size_efi_partition": "512MB",
-  "size_root_partition": "5GB",
+  "size_root_partition": "7GB",
   "weston_shell": "kiosk",
   "session_user": "user",
   "session_mode": "wayland",
