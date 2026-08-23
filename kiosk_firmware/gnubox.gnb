@@ -2,7 +2,7 @@
   "gnubox_version": [
     1,
     8,
-    5
+    6
   ],
   "distro": "debian",
   "user_packages": [
@@ -94,6 +94,7 @@
   "integrate_network_timesync": true,
   "integrate_network_wifi": true,
   "integrate_audio": true,
+  "integrate_advanced_gpu_packages": true,
   "wifi_autoconnect_name": "",
   "wifi_autoconnect_password": "",
   "wifi_autoconnect_security": "wpa-psk",
@@ -113,6 +114,7 @@
   "export_img_rpi_64": false,
   "export_rootfs_directory": false,
   "export_rootfs_tar_gz": false,
+  "export_rootfs_tar_xz": false,
   "export_rootfs_tar": false,
   "platform_opi_zero3_cma": "256M",
   "platform_opi_zero3_hdmi_audio_high_priority": true,
