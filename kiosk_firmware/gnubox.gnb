@@ -1,8 +1,8 @@
 {
   "gnubox_version": [
     1,
-    8,
-    6
+    11,
+    0
   ],
   "distro": "debian",
   "user_packages": [
@@ -38,7 +38,9 @@
   "HandleLidSwitch": "ignore",
   "boot_quiet": true,
   "boot_splash": true,
+  "boot_kernel_logo": false,
   "boot_sound": "none",
+  "loglevel_without_quiet": 4,
   "dont_show_splash_on_poweroff": true,
   "dont_use_splash_on_efi": false,
   "enable_echo": false,
@@ -99,9 +101,9 @@
   "wifi_autoconnect_password": "",
   "wifi_autoconnect_security": "wpa-psk",
   "plymouth_disable_esc_button": true,
-  "export_x86_64": true,
+  "export_x86_64": false,
   "export_x86": false,
-  "export_arm64": false,
+  "export_arm64": true,
   "export_arm": false,
   "export_armel": false,
   "export_img_bios_mbr": false,
@@ -111,7 +113,7 @@
   "export_img_opi_zero3": false,
   "export_img_rpi_32_armel": false,
   "export_img_rpi_32": false,
-  "export_img_rpi_64": false,
+  "export_img_rpi_64": true,
   "export_rootfs_directory": false,
   "export_rootfs_tar_gz": false,
   "export_rootfs_tar_xz": false,
