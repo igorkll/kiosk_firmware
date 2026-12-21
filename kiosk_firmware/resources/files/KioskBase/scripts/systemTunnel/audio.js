@@ -273,30 +273,61 @@ window.audio_getInputsListAsync = async function() {
     return audio_getAnyListAsync("source")
 }
 
-// -------------------------------------- set default device
+// -------------------------------------- get/set default device
+
+window.audio_getDeviceTypeFromId = function(deviceId) {
+    try {
+        const stdout = execSync(`wpctl inspect ${deviceId}`, { encoding: 'utf8' });
+
+        // Ищем строку вида: * media.class = "Audio/Sink"
+        const match = stdout.match(/media\.class\s*=\s*"([^"]+)"/);
+
+        if (match) {
+            const mediaClass = match[1];
+            console.log("mediaClass", mediaClass);
+            if (mediaClass === 'Audio/Sink') return 0;
+            if (mediaClass === 'Audio/Source') return 1;
+            if (mediaClass === 'Video/Source') return 2;
+        }
+    } catch (error) {
+        console.error(`Failed to inspect device ${deviceId}:`, error);
+    }
+
+    return null; // Если не удалось определить
+}
+
+window.audio_getDeviceTypeFromIdAsync = async function(deviceId) {
+    try {
+        const { stdout } = await execPromise(`wpctl inspect ${deviceId}`);
+        const match = stdout.match(/media\.class\s*=\s*"([^"]+)"/);
+        if (match) {
+            const mediaClass = match[1];
+            console.log("mediaClass", mediaClass);
+            if (mediaClass === 'Audio/Sink') return 0;
+            if (mediaClass === 'Audio/Source') return 1;
+            if (mediaClass === 'Video/Source') return 2;
+        }
+    } catch (error) {
+        console.error(`Failed to inspect device ${deviceId}:`, error);
+    }
+    return null;
+};
 
 window.audio_setDefault = function(id) {
     try {
+        execSync(`wpctl clear-default ${window.audio_getDeviceTypeFromId(id)}`); // чишу предедушие выборы
         execSync(`wpctl set-default ${id}`);
     } catch (error) {
         console.error(`Failed to set default device to ${id}:`, error);
     }
 };
 
-// async
-window.audio_setDefaultAsync = function(id) {
-    return execPromise(`wpctl set-default ${id}`)
+window.audio_setDefaultAsync = async function(id) {
+    await execPromise(`wpctl clear-default ${await window.audio_getDeviceTypeFromIdAsync(id)}`);
+    await execPromise(`wpctl set-default ${id}`);
 };
 
 window.audio_clearDefaultSink = function() {
-    return execPromise(`wpctl clear-default 0`);
-};
-
-window.audio_clearDefaultSource = function() {
-    return execPromise(`wpctl clear-default 1`);
-};
-
-window.audio_clearDefaultSinkAsync = function() {
     try {
         execSync(`wpctl clear-default 0`);
     } catch (error) {
@@ -304,12 +335,32 @@ window.audio_clearDefaultSinkAsync = function() {
     }
 };
 
-window.audio_clearDefaultSourceAsync = function() {
+window.audio_clearDefaultSinkAsync = function() {
+    return execPromise(`wpctl clear-default 0`);
+};
+
+window.audio_clearDefaultSource = function() {
     try {
         execSync(`wpctl clear-default 1`);
     } catch (error) {
         console.error(`Failed to clear source device:`, error);
     }
+};
+
+window.audio_clearDefaultSourceAsync = function() {
+    return execPromise(`wpctl clear-default 1`);
+};
+
+window.audio_clearDefaultVideo = function() {
+    try {
+        execSync(`wpctl clear-default 2`);
+    } catch (error) {
+        console.error(`Failed to clear video device:`, error);
+    }
+};
+
+window.audio_clearDefaultVideoAsync = function() {
+    return execPromise(`wpctl clear-default 2`);
 };
 
 })();
