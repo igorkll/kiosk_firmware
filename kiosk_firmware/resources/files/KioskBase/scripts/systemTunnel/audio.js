@@ -288,4 +288,28 @@ window.audio_setDefaultAsync = function(id) {
     return execPromise(`wpctl set-default ${id}`)
 };
 
+window.audio_clearDefaultSink = function() {
+    return execPromise(`wpctl clear-default 0`);
+};
+
+window.audio_clearDefaultSource = function() {
+    return execPromise(`wpctl clear-default 1`);
+};
+
+window.audio_clearDefaultSinkAsync = function() {
+    try {
+        execSync(`wpctl clear-default 0`);
+    } catch (error) {
+        console.error(`Failed to clear sink device:`, error);
+    }
+};
+
+window.audio_clearDefaultSourceAsync = function() {
+    try {
+        execSync(`wpctl clear-default 1`);
+    } catch (error) {
+        console.error(`Failed to clear source device:`, error);
+    }
+};
+
 })();
