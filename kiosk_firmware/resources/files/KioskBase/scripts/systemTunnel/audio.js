@@ -142,14 +142,14 @@ function parseDefaultDeviceFromStatus(stdout, type) {
 
     for (const line of lines) {
         // Ищем начало секции "├─ Sinks:" или "├─ Sources:"
-        if (line.includes(`├─ ${type}:`)) {
+        if (line.includes(`├─ ${type}:`) || line.includes(`└─ ${type}:`)) {
             inSection = true;
             continue;
         }
 
         if (inSection) {
             // Если встретили другую секцию – выходим
-            if (line.includes('├─') || line.includes('└─') || line.trim() === '' || line.includes('endpoints:')) {
+            if (line.includes('├─') || line.includes('└─') || line.trim() === '' || line.trim() === '│') {
                 break;
             }
 
@@ -207,39 +207,22 @@ window.audio_getDefaultInputAsync = async function() {
 // -------------------------------------- list devices
 
 function parseDeviceList(stdout, type) {
-    // type: 'Sinks' или 'Sources'
     const devices = [];
     const lines = stdout.split('\n');
-    let inTargetSection = false;
+    let inSection = false;
 
-    for (let i = 0; i < lines.length; i++) {
-        const line = lines[i];
-
-        // Ищем начало секции, например "├─ Sinks:" или просто "Sinks:"
-        if (line.includes(`${type}:`)) {
-            inTargetSection = true;
+    for (const line of lines) {
+        if (line.includes(`├─ ${type}:`) || line.includes(`└─ ${type}:`)) {
+            inSection = true;
             continue;
         }
 
-        if (inTargetSection) {
-            // Если встретили пустую строку или следующую секцию (endpoints, Devices, Streams) – выходим
-            if (line.trim() === '' || 
-                line.includes('endpoints:') || 
-                line.includes('Devices:') || 
-                line.includes('Streams:')) {
-                // Если это другая секция типа "Sinks:" или "Sources:" – останавливаемся
-                if (line.includes('Sinks:') || line.includes('Sources:') || 
-                    line.includes('Devices:') || line.includes('endpoints:')) {
-                    break;
-                }
-                continue; // пропускаем пустые строки внутри секции
+        if (inSection) {
+            if (line.includes('├─') || line.includes('└─') || line.trim() === '' || line.trim() === '│') {
+                break;
             }
 
-            // Строка с устройством: начинается с "│", может содержать "*" для дефолтного
-            // Примеры:
-            // "│  *   46. Starship/Matisse HD Audio Controller Analog Stereo [vol: 0.80]"
-            // "│      52. GA104 High Definition Audio Controller Digital Stereo (HDMI) [vol: 0.52]"
-            const match = line.match(/^\s*│\s*(?:\*\s+)?(\d+)\.\s*(.+?)(?:\s*\[.*\])?$/);
+            const match = line.match(/^\s*│\s+(?:\*\s+)?(\d+)\.\s*(.+?)(?:\s*\[.*\])?$/);
             if (match) {
                 devices.push({
                     id: parseInt(match[1]),
@@ -248,6 +231,7 @@ function parseDeviceList(stdout, type) {
             }
         }
     }
+    
     return devices;
 }
 
