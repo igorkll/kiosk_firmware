@@ -47,10 +47,17 @@ async function createAudioDeviceSelecter(deviceType, callback, title) {
     const names = list.names
     const ids = list.ids
 
-    return tab_createLabel(tab, title + " list", createDropdownSimple(names, ids.findIndex(s => s === current.id), async (_, index) => {
-        await audio_setDefaultAsync(ids[index])
-        callback()
-    }))
+    const dropdown_obj = createDropdownSimple(names, ids.findIndex(s => s === current.id), async (_, index) => {
+        await audio_setDefaultAsync(ids[index]);
+        callback();
+    });
+
+    const reset_obj = tab_createButton(null, "RESET", async (_, index) => {
+        
+        callback();
+    });
+
+    return tab_createLabel(tab, title + " list", tab_addControlsLine(dropdown_obj, [reset_obj]))
 }
 
 async function recreateDevicesLists() {

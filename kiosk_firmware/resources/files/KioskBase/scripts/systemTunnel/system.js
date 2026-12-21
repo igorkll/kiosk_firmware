@@ -1,9 +1,9 @@
 (function() {
 
-const { clipboard } = require('electron')
+const { ipcRenderer } = require('electron')
 
 window.system_clearClipboard = function() {
-    clipboard.clear()
+    ipcRenderer.send("clear-clipboard");
 }
 
 window.system_openTerminalAsync = function() {

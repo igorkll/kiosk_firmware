@@ -126,7 +126,8 @@ window.tab_createButton = function(container, title, callback) {
 
     buttonObject.addEventListener("click", callback)
 
-    container.appendChild(buttonObject)
+    if (container) container.appendChild(buttonObject)
+    return buttonObject;
 }
 
 window.tab_createLabel = function(container, title, forElement=null) {
@@ -162,6 +163,17 @@ window.tab_createSlider = function(container, parameter, onChangeCallback=null, 
     sliderObject.addEventListener("slideEnd", () => {
         onChangeCallback(true)
     })
+}
+
+window.tab_addControlsLine = function(mainobj, additionals=[]) {
+    const obj = document.createElement("div");
+    obj.classList.add("add-controls-line");
+    obj.appendChild(mainobj);
+    additionals.forEach(additional => {
+        obj.appendChild(additional);
+    });
+
+    return obj;
 }
 
 })();

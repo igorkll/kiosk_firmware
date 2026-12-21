@@ -1,7 +1,7 @@
 let debug = true
 let debug_force = false
 
-const { app, BrowserWindow, ipcMain, globalShortcut } = require('electron')
+const { app, BrowserWindow, ipcMain, globalShortcut, clipboard } = require('electron')
 const { execSync } = require('child_process')
 const path = require('path')
 const fs = require('fs')
@@ -103,6 +103,8 @@ function createWindow () {
 ipcMain.on('quit-app', () => {
     app.quit()
 })
+
+ipcMain.on('clear-clipboard', () => clipboard.clear());
 
 let win = null
 

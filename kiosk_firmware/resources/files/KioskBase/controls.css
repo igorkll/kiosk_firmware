@@ -149,3 +149,23 @@
     background-color: #656565;
     transform: translateY(45px);
 }
+
+.add-controls-line {
+    width: 50%;
+    height: 30px;
+
+    display: flex;
+    flex-direction: row;
+    justify-content: flex-start;
+    align-items: flex-start;
+}
+
+.add-controls-line > :first-child {
+    min-width: 0;
+    width: unset;
+    flex: 1;
+}
+
+.add-controls-line > * {
+    height: 100%;
+}
