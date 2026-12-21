@@ -151,21 +151,21 @@
 }
 
 .add-controls-line {
-    width: 50%;
-    height: 30px;
+    width: 80%;
+    height: 40px;
 
     display: flex;
     flex-direction: row;
     justify-content: flex-start;
-    align-items: flex-start;
+    align-items: stretch;
+    gap: 8px;
 }
 
 .add-controls-line > :first-child {
-    min-width: 0;
-    width: unset;
     flex: 1;
 }
 
 .add-controls-line > * {
-    height: 100%;
+    flex: 0;
+    height: 40px;
 }
