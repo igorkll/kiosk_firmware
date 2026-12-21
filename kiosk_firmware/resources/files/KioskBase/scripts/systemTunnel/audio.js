@@ -323,8 +323,12 @@ window.audio_setDefault = function(id) {
 };
 
 window.audio_setDefaultAsync = async function(id) {
-    await execPromise(`wpctl clear-default ${await window.audio_getDeviceTypeFromIdAsync(id)}`);
-    await execPromise(`wpctl set-default ${id}`);
+    try {
+        await execPromise(`wpctl clear-default ${await window.audio_getDeviceTypeFromIdAsync(id)}`);
+        await execPromise(`wpctl set-default ${id}`);
+    } catch (error) {
+        console.error(`Failed to set default device to ${id}:`, error);
+    }
 };
 
 window.audio_clearDefaultSink = function() {
@@ -335,8 +339,12 @@ window.audio_clearDefaultSink = function() {
     }
 };
 
-window.audio_clearDefaultSinkAsync = function() {
-    return execPromise(`wpctl clear-default 0`);
+window.audio_clearDefaultSinkAsync = async function() {
+    try {
+        await execPromise(`wpctl clear-default 0`);
+    } catch (error) {
+        console.error(`Failed to clear sink device:`, error);
+    }
 };
 
 window.audio_clearDefaultSource = function() {
@@ -347,8 +355,12 @@ window.audio_clearDefaultSource = function() {
     }
 };
 
-window.audio_clearDefaultSourceAsync = function() {
-    return execPromise(`wpctl clear-default 1`);
+window.audio_clearDefaultSourceAsync = async function() {
+    try {
+        await execPromise(`wpctl clear-default 1`);
+    } catch (error) {
+        console.error(`Failed to clear source device:`, error);
+    }
 };
 
 window.audio_clearDefaultVideo = function() {
@@ -359,8 +371,12 @@ window.audio_clearDefaultVideo = function() {
     }
 };
 
-window.audio_clearDefaultVideoAsync = function() {
-    return execPromise(`wpctl clear-default 2`);
+window.audio_clearDefaultVideoAsync = async function() {
+    try {
+        await execPromise(`wpctl clear-default 2`);
+    } catch (error) {
+        console.error(`Failed to clear video device:`, error);
+    }
 };
 
 })();
